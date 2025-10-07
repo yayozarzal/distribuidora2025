@@ -1,0 +1,224 @@
+﻿<!-- MainWindow.xaml -->
+<Window x:Class="ProyectoDistribuidora2025.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sistema Distribuidora - Panel Principal" 
+        Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2c3e50">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="Sistema Distribuidora 2025" 
+                               Foreground="White" 
+                               FontSize="20" 
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock x:Name="lblUsuarioLogueado" 
+                               Foreground="White" 
+                               FontSize="14" 
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+                    <Button x:Name="btnCerrarSesion" 
+                            Content="Cerrar Sesión" 
+                            Background="#e74c3c" 
+                            Foreground="White" 
+                            BorderThickness="0" 
+                            Padding="15,8"
+                            Click="BtnCerrarSesion_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Background="#ecf0f1">
+            <!-- Panel de Bienvenida -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Mensaje de Bienvenida -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="¡Bienvenido al Sistema de Distribuidora!"
+                       HorizontalAlignment="Center"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#2c3e50"
+                       Margin="0,0,0,30"/>
+
+                    <!-- Módulos Disponibles -->
+                    <TextBlock Text="Módulos Disponibles"
+                       HorizontalAlignment="Center"
+                       FontSize="18"
+                       Foreground="#34495e"
+                       Margin="0,0,0,20"/>
+
+                    <!-- Botones de Módulos -->
+                    <WrapPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <Button x:Name="btnEmpleados"
+                        Content="👥 Gestión de Empleados"
+                        Background="#3498db"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Width="200"
+                        Height="60"
+                        Margin="15"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnEmpleados_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="8"
+                                                BorderThickness="0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#40000000" BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                                                    </Border.Effect>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#2980b9"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter Property="Background" Value="#21618c"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button x:Name="btnProductos"
+                        Content="📦 Gestión de Productos"
+                        Background="#3498db"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Width="200"
+                        Height="60"
+                        Margin="15"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnProductos_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                BorderThickness="0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#40000000" BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                                                    </Border.Effect>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button Content="🧾 Gestión de Ventas"
+                        Background="#95a5a6"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Width="200"
+                        Height="60"
+                        Margin="15"
+                        BorderThickness="0"
+                        IsEnabled="False"
+                        ToolTip="Próximamente disponible">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="8"
+                                                BorderThickness="0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#40000000" BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                                                    </Border.Effect>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button Content="📊 Reportes"
+                        Background="#95a5a6"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Width="200"
+                        Height="60"
+                        Margin="15"
+                        BorderThickness="0"
+                        IsEnabled="False"
+                        ToolTip="Próximamente disponible">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="8"
+                                                BorderThickness="0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#40000000" BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                                                    </Border.Effect>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </WrapPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#34495e">
+            <TextBlock Text="© 2025 - Sistema de Administración de Distribuidora" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" 
+                       FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>
